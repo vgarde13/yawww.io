@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Scholarship Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-sidebar-fix.css">
+    <!-- ====== ionicons ======= -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="dashboard-layout">
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+                <div class="logo">🎓</div>
+                <h2 class="sidebar-title">StudentPortal</h2>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">×</button>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-icon"><ion-icon name="person-outline"></ion-icon></div>
+            <div class="user-info">
+                <div class="user-name" id="sidebarUserName">Anonymous</div>
+                <div class="user-role">Student</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            
+            <div class="sidebar-dropdown">
+                <a href="#" class="sidebar-item dropdown-toggle active" data-section="scholarships">
+                    <span class="sidebar-icon"><ion-icon name="library-outline"></ion-icon></span>
+                    <span class="sidebar-text">Scholarships</span>
+                <!--  <span class="dropdown-arrow"><ion-icon name="chevron-down-outline"></ion-icon></span> -->
+                </a>
+                <!--
+                <div class="dropdown-menu" id="scholarshipsDropdown">
+                    <a href="#" class="sidebar-item sub-item active" data-subsection="available">
+                        <span class="sidebar-icon"><ion-icon name="library-outline"></ion-icon></span>
+                        <span class="sidebar-text">Available</span>
+                    </a>
+                    <a href="#" class="sidebar-item sub-item" data-subsection="all-applications">
+                        <span class="sidebar-icon"><ion-icon name="document-text-outline"></ion-icon></span>
+                        <span class="sidebar-text">All Applications</span>
+                    </a>
+                    <a href="#" class="sidebar-item sub-item" data-subsection="approved">
+                        <span class="sidebar-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></span>
+                        <span class="sidebar-text">Approved</span>
+                    </a>
+                    <a href="#" class="sidebar-item sub-item" data-subsection="rejected">
+                        <span class="sidebar-icon"><ion-icon name="close-circle-outline"></ion-icon></span>
+                        <span class="sidebar-text">Rejected</span>
+                    </a>
+                </div>
+                -->
+            </div>
+            
+            <a href="#" class="sidebar-item" data-section="housing">
+                <span class="sidebar-icon"><ion-icon name="home-outline"></ion-icon></span>
+                <span class="sidebar-text">Housing</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="psychological">
+                <span class="sidebar-icon"><ion-icon name="analytics-outline"></ion-icon></span>
+                <span class="sidebar-text">PTO</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="organization">
+                <span class="sidebar-icon"><ion-icon name="people-outline"></ion-icon></span>
+                <span class="sidebar-text">Student Org</span>
+            </a>
+            <a href="#" class="sidebar-item" data-section="international">
+                <span class="sidebar-icon"><ion-icon name="globe-outline"></ion-icon></span>
+                <span class="sidebar-text">International</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="sidebar-item" id="logoutBtn">
+                <span class="sidebar-icon"><ion-icon name="log-out-outline"></ion-icon></span>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+            <span>☰</span>
+        </button>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Scholarships Section -->
+        <section id="scholarships-section" class="content-section active">
+            <div class="dashboard-header">
+                <h1>Scholarships</h1>
+            </div>
+            
+            <!-- Sub Navigation Tabs -->
+            <div class="sub-nav-tabs">
+                <button class="sub-nav-btn active" data-subsection="available">
+                    <ion-icon name="library-outline"></ion-icon>
+                    <span>Available</span>
+                </button>
+                <button class="sub-nav-btn" data-subsection="all-applications">
+                    <ion-icon name="document-text-outline"></ion-icon>
+                    <span>All Applications</span>
+                </button>
+                <button class="sub-nav-btn" data-subsection="approved">
+                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                    <span>Approved</span>
+                </button>
+                <button class="sub-nav-btn" data-subsection="rejected">
+                    <ion-icon name="close-circle-outline"></ion-icon>
+                    <span>Rejected</span>
+                </button>
+            </div>
+
+            <!-- Available Scholarships Subsection -->
+            <div class="subsection-content active" id="available-subsection">
+                <div class="content-header">
+                    <div>
+                        <h2>Available Scholarships</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Browse and apply for available scholarships</p>
+                    </div>
+                    <div class="search-filter">
+                        <input type="text" id="searchInput" placeholder="Search scholarships..." class="search-input">
+                        <select id="campusFilter" class="filter-select">
+                            <option value="all">All Campuses</option>
+                            <option value="gt">GT Campus</option>
+                            <option value="gabaldon">Gabaldon Campus</option>
+                            <option value="sumacab">Sumacab Campus</option>
+                            <option value="atate">Atate Campus</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="scholarships-grid" id="scholarshipsList">
+                    <!-- Scholarships will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Approved Subsection -->
+            <div class="subsection-content" id="approved-subsection">
+                <div class="subsection-header">
+                    <div>
+                        <h2>Approved Applications</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Your approved scholarship applications</p>
+                    </div>
+                </div>
+                <div id="approvedApplicationsList" class="applications-list">
+                    <!-- Approved applications will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Rejected Subsection -->
+            <div class="subsection-content" id="rejected-subsection">
+                <div class="subsection-header">
+                    <div>
+                        <h2>Rejected Applications</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Your rejected scholarship applications</p>
+                    </div>
+                </div>
+                <div id="rejectedApplicationsList" class="applications-list">
+                    <!-- Rejected applications will be loaded here -->
+                </div>
+            </div>
+
+            <!-- All Applications Subsection -->
+            <div class="subsection-content" id="all-applications-subsection">
+                <div class="subsection-header">
+                    <div>
+                        <h2>All Applications</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">View all your scholarship applications</p>
+                    </div>
+                    <div class="search-filter">
+                        <input type="text" id="allApplicationsSearch" placeholder="Search applications..." class="search-input">
+                        <select id="allApplicationsFilter" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="allApplicationsList" class="applications-list">
+                    <!-- All applications will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Housing Services Section -->
+        <section id="housing-section" class="content-section">
+            <div class="content-header">
+                <h1>Housing</h1>
+            </div>
+            <div class="content-placeholder">
+                <p>Content will be displayed here.</p>
+            </div>
+        </section>
+
+        <!-- Psychological Testing Office Section -->
+        <section id="psychological-section" class="content-section">
+            <div class="content-header">
+                <h1>Psychological Testing</h1>
+            </div>
+            <div class="content-placeholder">
+                <p>Content will be displayed here.</p>
+            </div>
+        </section>
+
+        <!-- Office of Student Organization Section -->
+        <section id="organization-section" class="content-section">
+            <div class="content-header">
+                <h1>Student Organizations</h1>
+            </div>
+            <div class="content-placeholder">
+                <p>Content will be displayed here.</p>
+            </div>
+        </section>
+
+        <!-- International Linkages Section -->
+        <section id="international-section" class="content-section">
+            <div class="content-header">
+                <h1>International Linkages</h1>
+            </div>
+            <div class="content-placeholder">
+                <p>Content will be displayed here.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scholarship Details Modal -->
+    <div id="scholarshipModal" class="modal">
+        <div class="modal-content">
+            <button class="close" aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
+            <div id="scholarshipDetails">
+                <!-- Scholarship details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content google-form-modal">
+            <button class="close" aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
+            
+            <!-- Form Header -->
+            <div class="form-header">
+                <h2>Scholarship Application</h2>
+                <div class="form-subtitle">Please complete all required fields</div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="google-progress">
+                <div class="progress-text">Step <span id="currentStep">1</span> of <span id="totalSteps">4</span></div>
+                <div class="progress-dots">
+                    <div class="dot active" data-step="1"></div>
+                    <div class="dot" data-step="2"></div>
+                    <div class="dot" data-step="3"></div>
+                    <div class="dot" data-step="4"></div>
+                </div>
+            </div>
+
+            <!-- Step 1: Personal Information -->
+            <div class="form-step active" id="step-1">
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    <div class="form-description">Tell us about yourself</div>
+                    
+                    <div class="google-form">
+                        <input type="hidden" id="applicationScholarshipId">
+                        
+                        <div class="form-field">
+                            <label for="firstName">First name *</label>
+                            <input type="text" id="firstName" required placeholder="Enter your first name">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="lastName">Last name *</label>
+                            <input type="text" id="lastName" required placeholder="Enter your last name">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="studentEmail">Email address *</label>
+                            <input type="email" id="studentEmail" required placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="studentPhone">Phone number *</label>
+                            <input type="tel" id="studentPhone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="studentAddress">Address *</label>
+                            <textarea id="studentAddress" rows="3" required placeholder="Enter your full address"></textarea>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label>Do you currently have any scholarship programs? *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="currentScholarship" value="no" required>
+                                    <span>No</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="currentScholarship" value="yes">
+                                    <span>Yes</span>
+                                </label>
+                            </div>
+                            <input type="text" id="currentScholarshipDetails" placeholder="Please specify your current scholarship(s)" style="display: none; margin-top: 0.5rem;">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label>Are you a member of PWD (Persons with Disabilities)? *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="pwdMember" value="no" required>
+                                    <span>No</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="pwdMember" value="yes">
+                                    <span>Yes</span>
+                                </label>
+                            </div>
+                            <input type="text" id="pwdDetails" placeholder="Please specify your PWD details" style="display: none; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Statement of Purpose -->
+            <div class="form-step" id="step-2">
+                <div class="form-section">
+                    <h3>Statement of Purpose</h3>
+                    <div class="form-description">Help us understand why you're applying for this scholarship</div>
+                    
+                    <div class="google-form">
+                        <div class="form-field">
+                            <label for="applicationEssay">Statement of purpose *</label>
+                            <textarea id="applicationEssay" rows="6" required placeholder="Write your statement of purpose here..."></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span> characters
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="academicGoals">Academic goals *</label>
+                            <textarea id="academicGoals" rows="4" required placeholder="Describe your academic and career goals..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Documents -->
+            <div class="form-step" id="step-3">
+                <div class="form-section">
+                    <h3>Supporting Documents</h3>
+                    <div class="form-description">Upload the documents required for your application</div>
+                    
+                    <div class="google-form">
+                        <div class="form-field">
+                            <label for="applicationDocuments">Upload documents *</label>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <ion-icon name="cloud-upload-outline"></ion-icon>
+                                <p>Click to upload or drag and drop</p>
+                                <small>PDF, JPG, PNG up to 10MB each</small>
+                                <input type="file" id="applicationDocuments" multiple accept=".pdf,.jpg,.jpeg,.png">
+                            </div>
+                            <div id="uploadedFiles" class="uploaded-files-list"></div>
+                        </div>
+                        
+                        <div class="required-docs">
+                            <h4>Required documents:</h4>
+                            <ul>
+                                <li>Transcript of Records</li>
+                                <li>Certificate of Good Moral Character</li>
+                                <li>Birth Certificate</li>
+                                <li>2x2 ID Picture</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Review -->
+            <div class="form-step" id="step-4">
+                <div class="form-section">
+                    <h3>Review & Submit</h3>
+                    <div class="form-description">Please review your application before submitting</div>
+                    
+                    <div class="google-form">
+                        <div class="review-card">
+                            <h4>Application Summary</h4>
+                            <div id="reviewContent">
+                                <!-- Review content will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsCheckbox" required>
+                                <span>I certify that all information provided is true and accurate to the best of my knowledge</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="form-navigation">
+                <button type="button" class="google-btn secondary" id="prevBtn" style="display: none;">
+                    Previous
+                </button>
+                <button type="button" class="google-btn primary" id="nextBtn">
+                    Next
+                </button>
+                <button type="button" class="google-btn submit" id="submitBtn" style="display: none;">
+                    Submit Application
+                </button>
+            </div>
+
+            <div id="applicationMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Financial Assistance Application Modal -->
+    <div id="financialAssistanceModal" class="modal">
+        <div class="modal-content" style="max-width: 700px; max-height: 90vh; overflow-y: auto;">
+            <button class="close" aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
+            <h2>FINANCIAL ASSISTANCE APPLICATION FORM</h2>
+            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.5rem;">Nueva Ecija University of Science and Technology</p>
+            
+            <!-- Progress Indicator -->
+            <div class="google-progress">
+                <div class="progress-text">Step <span id="currentStepFA">1</span> of <span id="totalStepsFA">6</span></div>
+                <div class="progress-dots">
+                    <div class="dot active" data-step="1">1</div>
+                    <div class="dot" data-step="2">2</div>
+                    <div class="dot" data-step="3">3</div>
+                    <div class="dot" data-step="4">4</div>
+                    <div class="dot" data-step="5">5</div>
+                    <div class="dot" data-step="6">6</div>
+                </div>
+            </div>
+            
+            <form id="financialAssistanceForm" class="google-form">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" id="fa-step-1">
+                    <div class="form-section">
+                        <h3>� Personal Information</h3>
+                        <div class="form-description">Tell us about your academic details</div>
+                        
+                        <div class="form-field">
+                            <label for="course">Course *</label>
+                            <input type="text" id="course" name="course" required placeholder="Enter your course">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="yearLevel">Current Year Level *</label>
+                            <select id="yearLevel" name="yearLevel" required>
+                                <option value="">Select Year Level</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="5th Year">5th Year</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="academicYear">Academic Year *</label>
+                            <input type="text" id="academicYear" name="academicYear" required placeholder="e.g., 2024-2025">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="profilePicture">1x1 Picture *</label>
+                            <div class="file-upload-area">
+                                <ion-icon name="image-outline"></ion-icon>
+                                <p>Click to upload your 1x1 photo</p>
+                                <small>JPG, PNG up to 5MB</small>
+                                <input type="file" id="profilePicture" name="profilePicture" accept="image/*" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Student Details -->
+                <div class="form-step" id="fa-step-2">
+                    <div class="form-section">
+                        <h3>� Student Details</h3>
+                        <div class="form-description">Tell us about yourself</div>
+                        
+                        <div class="form-field">
+                            <label for="studentNumber">Student Number *</label>
+                            <input type="text" id="studentNumber" name="studentNumber" required placeholder="Enter your student number">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="lrn">Learner's Reference Number (LRN) *</label>
+                            <input type="text" id="lrn" name="lrn" required placeholder="Enter your LRN">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="fourPsNumber">4Ps Number (for 4Ps Member)</label>
+                            <input type="text" id="fourPsNumber" name="fourPsNumber" placeholder="Enter 4Ps number if applicable">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="surname">Surname *</label>
+                                <input type="text" id="surname" name="surname" required placeholder="Enter your surname">
+                            </div>
+                            <div class="form-field">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="middleName">Middle Name</label>
+                                <input type="text" id="middleName" name="middleName" placeholder="Enter your middle name">
+                            </div>
+                            <div class="form-field">
+                                <label for="nameExtension">Name Extension</label>
+                                <select id="nameExtension" name="nameExtension">
+                                    <option value="">Select Extension</option>
+                                    <option value="Jr.">Jr.</option>
+                                    <option value="Sr.">Sr.</option>
+                                    <option value="I">I</option>
+                                    <option value="II">II</option>
+                                    <option value="III">III</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="birthDate">Birth Date *</label>
+                                <input type="date" id="birthDate" name="birthDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="placeOfBirth">Place of Birth *</label>
+                            <input type="text" id="placeOfBirth" name="placeOfBirth" required placeholder="Enter your place of birth">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="nationality">Nationality *</label>
+                                <input type="text" id="nationality" name="nationality" required placeholder="Enter your nationality">
+                            </div>
+                            <div class="form-field">
+                                <label for="civilStatus">Civil Status *</label>
+                                <select id="civilStatus" name="civilStatus" required>
+                                    <option value="">Select Status</option>
+                                    <option value="single">Single</option>
+                                    <option value="married">Married</option>
+                                    <option value="separated">Separated</option>
+                                    <option value="widowed">Widow/er</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="religion">Religion *</label>
+                            <input type="text" id="religion" name="religion" required placeholder="Enter your religion">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact & Personal Details -->
+                <div class="form-step" id="fa-step-3">
+                    <div class="form-section">
+                        <h3>Contact Information & Personal Details</h3>
+                        <div class="form-description">Your contact information and physical details</div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-field">
+                                <label for="phoneNumber">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="+639123456789">
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="presentAddress">Present Address *</label>
+                            <input type="text" id="presentAddress" name="presentAddress" required placeholder="Enter your present address">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="permanentAddress">Permanent Address *</label>
+                            <input type="text" id="permanentAddress" name="permanentAddress" required placeholder="Enter your permanent address">
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="bloodType">Blood Type *</label>
+                            <select id="bloodType" name="bloodType" required>
+                                <option value="">Select Blood Type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: PWD & Current Scholarship -->
+                <div class="form-step" id="fa-step-4">
+                    <div class="form-section">
+                        <h3>PWD Information & Current Scholarship</h3>
+                        <div class="form-description">Additional information for your application</div>
+                        
+                        <div class="form-field">
+                            <label for="pwdStatus">PWD (Please indicate: Yes / No) *</label>
+                            <select id="pwdStatus" name="pwdStatus" required>
+                                <option value="">Select Option</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        
+                        <div id="pwdIdGroup" class="form-field" style="display: none;">
+                            <label for="pwdIdNumber">PWD ID Number</label>
+                            <input type="text" id="pwdIdNumber" name="pwdIdNumber" placeholder="Enter your PWD ID number">
+                        </div>
+                        
+                        <div id="pwdPhotoGroup" class="form-field" style="display: none;">
+                            <label for="pwdPhoto">PWD Photo</label>
+                            <div class="file-upload-area">
+                                <ion-icon name="image-outline"></ion-icon>
+                                <p>Click to upload your PWD identification photo</p>
+                                <small>JPG, PNG up to 5MB</small>
+                                <input type="file" id="pwdPhoto" name="pwdPhoto" accept="image/*">
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label for="hasCurrentScholarship">Do you currently have an active scholarship? *</label>
+                            <select id="hasCurrentScholarship" name="hasCurrentScholarship" required>
+                                <option value="">Select Option</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        
+                        <div id="currentScholarshipDetailsGroup" class="form-field" style="display: none;">
+                            <label for="currentScholarshipDetails">If yes, specify</label>
+                            <textarea id="currentScholarshipDetails" name="currentScholarshipDetails" rows="3" placeholder="Include scholarship name, amount, duration, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Family Background -->
+                <div class="form-step" id="fa-step-5">
+                    <div class="form-section">
+                        <h3>👨‍👩‍👧 Family Background</h3>
+                        <div class="form-description">Information about your family</div>
+                        
+                        <h4>Father's Information</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fatherName">Father's Name *</label>
+                                <input type="text" id="fatherName" name="fatherName" required placeholder="Enter father's name">
+                            </div>
+                            <div class="form-field">
+                                <label for="fatherOccupation">Occupation *</label>
+                                <input type="text" id="fatherOccupation" name="fatherOccupation" required placeholder="Enter occupation">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="fatherIncome">Monthly Income *</label>
+                                <input type="text" id="fatherIncome" name="fatherIncome" required placeholder="Enter monthly income">
+                            </div>
+                            <div class="form-field">
+                                <label for="fatherAddress">Business Address *</label>
+                                <input type="text" id="fatherAddress" name="fatherAddress" required placeholder="Enter business address">
+                            </div>
+                        </div>
+                        
+                        <h4>Mother's Information</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="motherName">Mother's Maiden Name *</label>
+                                <input type="text" id="motherName" name="motherName" required placeholder="Enter mother's maiden name">
+                            </div>
+                            <div class="form-field">
+                                <label for="motherOccupation">Occupation *</label>
+                                <input type="text" id="motherOccupation" name="motherOccupation" required placeholder="Enter occupation">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="motherIncome">Monthly Income *</label>
+                                <input type="text" id="motherIncome" name="motherIncome" required placeholder="Enter monthly income">
+                            </div>
+                            <div class="form-field">
+                                <label for="motherAddress">Business Address *</label>
+                                <input type="text" id="motherAddress" name="motherAddress" required placeholder="Enter business address">
+                            </div>
+                        </div>
+                        
+                        <h4>Guardian Information</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="guardianName">Guardian's Name *</label>
+                                <input type="text" id="guardianName" name="guardianName" required placeholder="Enter guardian's name">
+                            </div>
+                            <div class="form-field">
+                                <label for="guardianRelationship">Relationship *</label>
+                                <input type="text" id="guardianRelationship" name="guardianRelationship" required placeholder="Enter relationship">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Educational Background -->
+                <div class="form-step" id="fa-step-6">
+                    <div class="form-section">
+                        <h3>🎓 Educational Background</h3>
+                        <div class="form-description">Your educational history</div>
+                        
+                        <h4>Elementary</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="elementarySchool">Elementary School *</label>
+                                <input type="text" id="elementarySchool" name="elementarySchool" required placeholder="Enter school name">
+                            </div>
+                            <div class="form-field">
+                                <label for="elementaryYears">Inclusive Years *</label>
+                                <input type="text" id="elementaryYears" name="elementaryYears" required placeholder="e.g., 2010-2016">
+                            </div>
+                        </div>
+                        
+                        <h4>Junior High School</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="juniorHighSchool">Junior High School *</label>
+                                <input type="text" id="juniorHighSchool" name="juniorHighSchool" required placeholder="Enter school name">
+                            </div>
+                            <div class="form-field">
+                                <label for="juniorHighYears">Inclusive Years *</label>
+                                <input type="text" id="juniorHighYears" name="juniorHighYears" required placeholder="e.g., 2016-2020">
+                            </div>
+                        </div>
+                        
+                        <h4>Senior High School</h4>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="seniorHighSchool">Senior High School *</label>
+                                <input type="text" id="seniorHighSchool" name="seniorHighSchool" required placeholder="Enter school name">
+                            </div>
+                            <div class="form-field">
+                                <label for="seniorHighYears">Inclusive Years *</label>
+                                <input type="text" id="seniorHighYears" name="seniorHighYears" required placeholder="e.g., 2020-2024">
+                            </div>
+                        </div>
+                        
+                        <h4>College</h4>
+                        <div class="form-field">
+                            <label for="college">College *</label>
+                            <input type="text" id="college" name="college" required placeholder="Enter college name">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="form-navigation">
+                    <button type="button" class="google-btn secondary" id="fa-prevBtn" style="display: none;">
+                        Previous
+                    </button>
+                    <button type="button" class="google-btn primary" id="fa-nextBtn">
+                        Next
+                    </button>
+                    <button type="button" class="google-btn submit" id="fa-submitBtn" style="display: none;">
+                        Submit Application
+                    </button>
+                </div>
+
+                <div id="fa-applicationMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* Mobile Sidebar Fix - Ensure logout button is always visible */
+
+@media (max-width: 768px) {
+    /* Ensure sidebar footer is always visible when sidebar is active */
+    .sidebar.active .sidebar-footer {
+        position: relative !important;
+        bottom: auto !important;
+        margin-top: auto !important;
+        padding: 1.5rem 0.5rem 4rem 0.5rem !important; /* Significantly increased bottom padding */
+        border-top: 1px solid var(--border-color) !important;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 1000 !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 4rem) + 2rem) !important; /* Extra safe area + additional buffer */
+        min-height: 120px !important; /* Ensure minimum height for footer */
+    }
+    
+    /* Also target sidebar footer without .active requirement for debugging */
+    .sidebar .sidebar-footer {
+        position: relative !important;
+        bottom: auto !important;
+        margin-top: auto !important;
+        padding: 1.5rem 0.5rem 4rem 0.5rem !important; /* Significantly increased bottom padding */
+        border-top: 1px solid var(--border-color) !important;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 1000 !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 4rem) + 2rem) !important; /* Extra safe area + additional buffer */
+        min-height: 120px !important; /* Ensure minimum height for footer */
+    }
+    
+    /* Ensure logout button is always visible */
+    .sidebar.active .sidebar-footer .sidebar-item {
+        display: flex !important;
+        align-items: center !important;
+        padding: 0.75rem 1rem !important;
+        margin-bottom: 0.25rem !important; /* Reduced margin to move button up */
+        color: #dc2626 !important;
+        background: rgba(220, 38, 38, 0.1) !important;
+        border-radius: 8px !important;
+        transition: all 0.3s ease !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1001 !important;
+    }
+    
+    /* Also target logout button without .active requirement */
+    .sidebar .sidebar-footer .sidebar-item {
+        display: flex !important;
+        align-items: center !important;
+        padding: 0.75rem 1rem !important;
+        margin-bottom: 0.25rem !important; /* Reduced margin to move button up */
+        color: #dc2626 !important;
+        background: rgba(220, 38, 38, 0.1) !important;
+        border-radius: 8px !important;
+        transition: all 0.3s ease !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1001 !important;
+    }
+    
+    .sidebar.active .sidebar-footer .sidebar-item:hover {
+        background: rgba(220, 38, 38, 0.2) !important;
+        transform: translateY(-1px) !important;
+    }
+    
+    .sidebar .sidebar-footer .sidebar-item:hover {
+        background: rgba(220, 38, 38, 0.2) !important;
+        transform: translateY(-1px) !important;
+    }
+    
+    .sidebar.active .sidebar-footer .sidebar-item .sidebar-icon {
+        color: #dc2626 !important;
+        font-size: 1.25rem !important;
+    }
+    
+    .sidebar .sidebar-footer .sidebar-item .sidebar-icon {
+        color: #dc2626 !important;
+        font-size: 1.25rem !important;
+    }
+    
+    .sidebar.active .sidebar-footer .sidebar-item .sidebar-text {
+        color: #dc2626 !important;
+        font-weight: 500 !important;
+    }
+    
+    .sidebar .sidebar-footer .sidebar-item .sidebar-text {
+        color: #dc2626 !important;
+        font-weight: 500 !important;
+    }
+    
+    /* Ensure sidebar has proper flex layout */
+    .sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+    }
+    
+    .sidebar.active {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+    }
+    
+    /* Make sure sidebar content scrolls properly */
+    .sidebar-nav {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        padding-bottom: 1rem !important;
+    }
+    
+    /* Ensure user profile is visible */
+    .sidebar.active .user-profile {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding: 1rem !important;
+        border-bottom: 1px solid var(--border-color) !important;
+    }
+    
+    .sidebar .user-profile {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding: 1rem !important;
+        border-bottom: 1px solid var(--border-color) !important;
+    }
+}
+
+/* Additional fixes for very small screens */
+@media (max-width: 480px) {
+    .sidebar.active .sidebar-footer {
+        padding: 1.5rem 0.5rem 5rem 0.5rem !important; /* Maximum bottom padding for very small screens */
+        padding-bottom: calc(env(safe-area-inset-bottom, 5rem) + 3rem) !important; /* Maximum safe area + extra buffer */
+        min-height: 140px !important; /* Increased minimum height for very small screens */
+    }
+    
+    .sidebar .sidebar-footer {
+        padding: 1.5rem 0.5rem 5rem 0.5rem !important; /* Maximum bottom padding for very small screens */
+        padding-bottom: calc(env(safe-area-inset-bottom, 5rem) + 3rem) !important; /* Maximum safe area + extra buffer */
+        min-height: 140px !important; /* Increased minimum height for very small screens */
+    }
+    
+    .sidebar.active .sidebar-footer .sidebar-item {
+        padding: 0.625rem 0.75rem !important;
+        font-size: 0.875rem !important;
+        margin-bottom: 0.25rem !important; /* Reduced margin for very small screens */
+    }
+    
+    .sidebar .sidebar-footer .sidebar-item {
+        padding: 0.625rem 0.75rem !important;
+        font-size: 0.875rem !important;
+        margin-bottom: 0.25rem !important; /* Reduced margin for very small screens */
+    }
+    
+    .sidebar.active .sidebar-footer .sidebar-item .sidebar-icon {
+        font-size: 1.125rem !important;
+    }
+    
+    .sidebar .sidebar-footer .sidebar-item .sidebar-icon {
+        font-size: 1.125rem !important;
+    }
+}

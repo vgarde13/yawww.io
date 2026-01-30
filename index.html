@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarship Portal - Login</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ====== ionicons ======= -->
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</head>
+
+<body class="landing-page">
+
+    <!-- Landing Page Section -->
+
+    <div class="landing-container" id="landingPage">
+
+        <!-- Mobile Menu Toggle - Floating Above Carousel -->
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()">
+
+            <ion-icon name="menu-outline"></ion-icon>
+
+        </button>
+
+        
+
+        <main class="landing-main">
+
+            <div class="carousel-container">
+
+                <div class="carousel">
+
+                    <div class="carousel-slide active">
+
+                        <img src="pres.jpg" alt="Scholarship Recipient 1" class="carousel-image desktop-image">
+
+                        <img src="pres2.jpg" alt="Mobile Scholarship Image 1" class="carousel-image mobile-image">
+
+                        <div class="carousel-caption">
+
+                            
+
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-slide">
+
+                        <img src="dean.jpg" alt="Scholarship Recipient 2" class="carousel-image desktop-image">
+
+                        <img src="dean2.jpg" alt="Mobile Scholarship Image 2" class="carousel-image mobile-image">
+
+                        <div class="carousel-caption">
+
+                          
+
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-slide">
+
+                        <img src="pres.jpg" alt="Scholarship Recipient 3" class="carousel-image desktop-image">
+
+                        <img src="pres2.jpg" alt="Mobile Scholarship Image 3" class="carousel-image mobile-image">
+
+                        <div class="carousel-caption">
+
+                           
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- Navigation Overlay -->
+
+                <nav class="landing-nav-overlay">
+
+                    <div class="nav-logos-container">
+
+                        <div class="nav-logo">
+
+                            <img src="l1.jpg" alt="OSAS Portal Logo" class="logo-image">
+
+                          
+
+                        </div>
+
+                        <div class="nav-logo-secondary">
+
+                            <img src="l2.jpg" alt="Scholarship Logo" class="logo-image-secondary">
+
+                           
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Navigation Menu -->
+
+                    <div class="nav-menu-content">
+
+                        <ul class="nav-menu">
+
+                            <li><a href="#" class="nav-link" onclick="mobileMenuAction('home')">
+
+                                <ion-icon name="home-outline"></ion-icon>
+
+                                Home
+
+                            </a></li>
+
+                            <li><a href="#features" class="nav-link" onclick="mobileMenuAction('services')">
+
+                                <ion-icon name="briefcase-outline"></ion-icon>
+
+                                Services
+
+                            </a></li>
+
+                            <li class="nav-dropdown">
+
+                                <a href="#" class="nav-link dropdown-toggle" onclick="toggleLoginDropdown()">
+
+                                    <ion-icon name="log-in-outline"></ion-icon>
+
+                                    Login <ion-icon name="chevron-down-outline"></ion-icon>
+
+                                </a>
+
+                                <ul class="login-dropdown-menu" id="loginDropdownMenu">
+
+                                    <li><a href="#" class="dropdown-item" onclick="toggleMobileMenu(); mobileMenuAction('studentLogin')">
+
+                                        <ion-icon name="person-outline"></ion-icon>
+
+                                        Student Login
+
+                                    </a></li>
+
+                                    <li><a href="#" class="dropdown-item" onclick="toggleMobileMenu(); mobileMenuAction('adminLogin')">
+
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+                                        Admin Login
+
+                                    </a></li>
+
+                                </ul>
+
+                            </li>
+
+                        </ul>
+
+                        
+
+                        <button class="btn-get-started desktop-only" onclick="showRegisterDirectly()">
+
+                            <ion-icon name="rocket-outline"></ion-icon>
+
+                            Register
+
+                        </button>
+
+                    </div>
+
+                </nav>
+
+                
+
+                <!-- Mobile Menu Sidebar -->
+
+                <div class="mobile-menu-sidebar" id="mobileMenuSidebar">
+
+                    <div class="mobile-menu-header">
+
+                        <div class="nav-logos-container">
+
+                            <div class="nav-logo">
+
+                                <img src="l1.jpg" alt="OSAS Portal Logo" class="logo-image">
+
+                            </div>
+
+                            <div class="nav-logo-secondary">
+
+                                <img src="l2.jpg" alt="Scholarship Logo" class="logo-image-secondary">
+
+                            </div>
+
+                        </div>
+
+                        <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+
+                            <ion-icon name="close-outline"></ion-icon>
+
+                        </button>
+
+                    </div>
+
+                    
+
+                    <div class="mobile-menu-content">
+
+                        <ul class="mobile-nav-menu">
+
+                            <li><a href="#" class="mobile-nav-link" onclick="mobileMenuAction('home')">
+
+                                <ion-icon name="home-outline"></ion-icon>
+
+                                Home
+
+                            </a></li>
+
+                            <li><a href="#features" class="mobile-nav-link" onclick="mobileMenuAction('services')">
+
+                                <ion-icon name="briefcase-outline"></ion-icon>
+
+                                Services
+
+                            </a></li>
+
+                            <li><a href="#" class="mobile-nav-link" onclick="mobileMenuAction('register')">
+
+                                <ion-icon name="person-add-outline"></ion-icon>
+
+                                Register
+
+                            </a></li>
+
+                            <li><a href="#" class="mobile-nav-link" onclick="mobileMenuAction('studentLogin')">
+
+                                <ion-icon name="person-outline"></ion-icon>
+
+                                Student Login
+
+                            </a></li>
+
+                            <li><a href="#" class="mobile-nav-link" onclick="mobileMenuAction('adminLogin')">
+
+                                <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+                                Admin Login
+
+                            </a></li>
+
+                        </ul>
+
+                        
+
+                        <div class="mobile-menu-footer">
+
+                            <button class="btn-get-started mobile-only" onclick="showRegisterDirectly()">
+
+                                <ion-icon name="person-add-outline"></ion-icon>
+
+                                Register
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- Mobile Menu Overlay -->
+
+                <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+                
+
+                <!-- Carousel Controls -->
+
+                <button class="carousel-btn carousel-prev" onclick="changeSlide(-1)">
+
+                    <ion-icon name="chevron-back-outline"></ion-icon>
+
+                </button>
+
+                <button class="carousel-btn carousel-next" onclick="changeSlide(1)">
+
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+
+                </button>
+
+                <div class="carousel-indicators">
+
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+
+                </div>
+
+                
+
+                <!-- Overlay Content -->
+
+                <div class="landing-overlay">
+
+                    <div class="landing-content-left">
+
+                        <h1 class="landing-title">Welcome to OSAS Scholarship Portal</h1>
+
+                        <p class="landing-subtitle">Your gateway to educational opportunities. Discover, apply, and manage scholarships with ease.</p>
+
+                        <div class="landing-buttons">
+
+                            <button class="btn btn-primary btn-large" onclick="showLoginPage()">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Get Started
+
+                            </button>
+
+                           
+
+                        </div>
+
+                    </div>
+
+                    <div class="landing-content-right">
+
+                        <!-- Your picture will go here -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+
+        <section class="announcements-section" id="announcements">
+
+            <div class="container">
+
+                <div class="announcements-header">
+
+                    <h2 class="announcements-title">
+
+                        <ion-icon name="megaphone-outline"></ion-icon>
+
+                        Latest Announcements
+
+                    </h2>
+
+                    <p class="announcements-subtitle">Stay updated with the latest scholarship news and opportunities</p>
+
+                </div>
+
+                
+
+                <div class="announcements-grid">
+
+                    <div class="announcement-card featured">
+
+                        <div class="announcement-badge">
+
+                            <ion-icon name="star"></ion-icon>
+
+                            Featured
+
+                        </div>
+
+                        <div class="announcement-content">
+
+                            <div class="announcement-date">
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+                                December 15, 2025
+
+                            </div>
+
+                            <h3 class="announcement-title">Academic Excellence Scholarship Now Open</h3>
+
+                            <p class="announcement-description">
+
+                                Applications for the Academic Excellence Scholarship are now being accepted. 
+
+                                This prestigious scholarship offers full tuition coverage for deserving students.
+
+                            </p>
+
+                            <div class="announcement-meta">
+
+                                <span class="announcement-category">
+
+                                    <ion-icon name="school-outline"></ion-icon>
+
+                                    Scholarship
+
+                                </span>
+
+                                <span class="announcement-deadline">
+
+                                    <ion-icon name="time-outline"></ion-icon>
+
+                                    Deadline: January 31, 2026
+
+                                </span>
+
+                            </div>
+
+                            <button class="announcement-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Learn More
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="announcement-card urgent">
+
+                        <div class="announcement-badge">
+
+                            <ion-icon name="alert-circle"></ion-icon>
+
+                            Urgent
+
+                        </div>
+
+                        <div class="announcement-content">
+
+                            <div class="announcement-date">
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+                                December 10, 2025
+
+                            </div>
+
+                            <h3 class="announcement-title">Deadline Extension: Government Scholarship Program</h3>
+
+                            <p class="announcement-description">
+
+                                Good news! The deadline for the Government Scholarship Program has been extended 
+
+                                to accommodate more applicants. Don't miss this opportunity.
+
+                            </p>
+
+                            <div class="announcement-meta">
+
+                                <span class="announcement-category">
+
+                                    <ion-icon name="briefcase-outline"></ion-icon>
+
+                                    Government
+
+                                </span>
+
+                                <span class="announcement-deadline">
+
+                                    <ion-icon name="time-outline"></ion-icon>
+
+                                    New Deadline: January 15, 2026
+
+                                </span>
+
+                            </div>
+
+                            <button class="announcement-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Apply Now
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="announcement-card">
+
+                        <div class="announcement-content">
+
+                            <div class="announcement-date">
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+                                December 8, 2025
+
+                            </div>
+
+                            <h3 class="announcement-title">New Partnership with Tech Companies</h3>
+
+                            <p class="announcement-description">
+
+                                We're excited to announce new partnerships with leading tech companies 
+
+                                offering internship opportunities along with scholarships.
+
+                            </p>
+
+                            <div class="announcement-meta">
+
+                                <span class="announcement-category">
+
+                                    <ion-icon name="business-outline"></ion-icon>
+
+                                    Partnership
+
+                                </span>
+
+                                <span class="announcement-deadline">
+
+                                    <ion-icon name="time-outline"></ion-icon>
+
+                                    Ongoing
+
+                                </span>
+
+                            </div>
+
+                            <button class="announcement-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="announcement-card">
+
+                        <div class="announcement-content">
+
+                            <div class="announcement-date">
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+                                December 5, 2025
+
+                            </div>
+
+                            <h3 class="announcement-title">Scholarship Workshop Schedule</h3>
+
+                            <p class="announcement-description">
+
+                                Join our free workshop series on scholarship application strategies, 
+
+                                essay writing, and interview preparation.
+
+                            </p>
+
+                            <div class="announcement-meta">
+
+                                <span class="announcement-category">
+
+                                    <ion-icon name="calendar-outline"></ion-icon>
+
+                                    Event
+
+                                </span>
+
+                                <span class="announcement-deadline">
+
+                                    <ion-icon name="time-outline"></ion-icon>
+
+                                    Every Saturday
+
+                                </span>
+
+                            </div>
+
+                            <button class="announcement-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Register
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="announcements-footer">
+
+                    <button class="view-all-btn">
+
+                        <ion-icon name="list-outline"></ion-icon>
+
+                        View All Announcements
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="services-section" id="services">
+
+            <div class="container">
+
+                <div class="services-header">
+
+                    <h2 class="services-title">
+
+                        <ion-icon name="business-outline"></ion-icon>
+
+                        University Services
+
+                    </h2>
+
+                    <p class="services-subtitle">Comprehensive support services to enhance your academic journey at NEUST</p>
+
+                </div>
+
+                
+
+                <div class="services-grid">
+
+                    <!-- Scholarships -->
+
+                    <div class="service-card featured">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="school-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Scholarships</h3>
+
+                            <p class="service-description">
+
+                                Access various scholarship opportunities including academic excellence, 
+
+                                financial assistance, and special grants for deserving NEUST students.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Academic Scholarships</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Financial Aid Programs</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Government Grants</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Explore Scholarships
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Medical Services -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="medical-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Medical Services</h3>
+
+                            <p class="service-description">
+
+                                Comprehensive healthcare services including medical check-ups, 
+
+                                emergency care, and health wellness programs for the NEUST community.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Medical Consultations</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Emergency Care</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Health Programs</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Visit Health Center
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Guidance and Counseling -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="people-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Guidance and Counseling</h3>
+
+                            <p class="service-description">
+
+                                Professional counseling services for academic guidance, 
+
+                                personal development, and career planning for NEUST students.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Academic Advising</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Personal Counseling</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Career Guidance</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Book Appointment
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Research and Extensions -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="flask-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Research and Extensions</h3>
+
+                            <p class="service-description">
+
+                                Support for research activities, community extension services, 
+
+                                and innovation projects at NEUST.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Research Funding</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Community Outreach</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Innovation Support</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Learn More
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Student Organization -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="people-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Student Organization</h3>
+
+                            <p class="service-description">
+
+                                Various student organizations and clubs for leadership development, 
+
+                                social activities, and skill enhancement.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Student Clubs</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Leadership Programs</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Social Activities</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Join Organizations
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Career and Alumni -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="briefcase-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Career and Alumni</h3>
+
+                            <p class="service-description">
+
+                                Career placement services, job opportunities, and alumni network 
+
+                                connections for NEUST graduates and students.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Job Placement</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Alumni Network</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Career Workshops</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Explore Careers
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- International Linkages -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="globe-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">International Linkages</h3>
+
+                            <p class="service-description">
+
+                                International partnerships, exchange programs, and global 
+
+                                collaboration opportunities for NEUST students.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Exchange Programs</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> International Partners</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Global Projects</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                Discover Programs
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Housing and Services -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+
+                            <ion-icon name="home-outline"></ion-icon>
+
+                        </div>
+
+                        <div class="service-content">
+
+                            <h3 class="service-title">Housing and Services</h3>
+
+                            <p class="service-description">
+
+                                Campus housing facilities, dormitory services, and accommodation 
+
+                                support for NEUST students.
+
+                            </p>
+
+                            <ul class="service-features">
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Campus Dormitories</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Housing Assistance</li>
+
+                                <li><ion-icon name="checkmark-circle-outline"></ion-icon> Facility Services</li>
+
+                            </ul>
+
+                            <button class="service-btn">
+
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                                View Housing
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <footer class="landing-footer">
+
+            <div class="container">
+
+                <div class="footer-content">
+
+                    <div class="footer-section">
+
+                        <div class="footer-logo">
+
+                            <div class="logo-circle">
+
+                                <div class="logo-inner"></div>
+
+                            </div>
+
+                            <h3 class="footer-title">OSAS Portal</h3>
+
+                            <p class="footer-subtitle">Nueva Ecija University of Science and Technology</p>
+
+                        </div>
+
+                        <p class="footer-description">
+
+                            Your gateway to educational opportunities. Discover, apply, and manage scholarships with ease at NEUST.
+
+                        </p>
+
+                    </div>
+
+                    
+
+                    <div class="footer-section">
+
+                        <h4 class="footer-heading">Quick Links</h4>
+
+                        <ul class="footer-links">
+
+                            <li><a href="#announcements" class="footer-link">Announcements</a></li>
+
+                            <li><a href="#services" class="footer-link">Services</a></li>
+
+                            <li><a href="#" class="footer-link" onclick="showLoginPage()">Student Login</a></li>
+
+                            <li><a href="#" class="footer-link" onclick="showLoginPage()">Admin Login</a></li>
+
+                            <li><a href="#" class="footer-link" onclick="showRegisterDirectly()">Register</a></li>
+
+                        </ul>
+
+                    </div>
+
+                    
+
+                    <div class="footer-section">
+
+                        <h4 class="footer-heading">Services</h4>
+
+                        <ul class="footer-links">
+
+                            <li><a href="#" class="footer-link">Scholarships</a></li>
+
+                            <li><a href="#" class="footer-link">Medical Services</a></li>
+
+                            <li><a href="#" class="footer-link">Guidance & Counseling</a></li>
+
+                            <li><a href="#" class="footer-link">Research & Extensions</a></li>
+
+                            <li><a href="#" class="footer-link">Student Organizations</a></li>
+
+                        </ul>
+
+                    </div>
+
+                    
+
+                    <div class="footer-section">
+
+                        <h4 class="footer-heading">Connect With Us</h4>
+
+                        <div class="social-media">
+
+                            <a href="https://facebook.com" target="_blank" class="social-link facebook" title="Facebook">
+
+                                <ion-icon name="logo-facebook"></ion-icon>
+
+                            </a>
+
+                            <a href="https://youtube.com" target="_blank" class="social-link youtube" title="YouTube">
+
+                                <ion-icon name="logo-youtube"></ion-icon>
+
+                            </a>
+
+                            <a href="https://twitter.com" target="_blank" class="social-link twitter" title="X (Twitter)">
+
+                                <ion-icon name="logo-twitter"></ion-icon>
+
+                            </a>
+
+                            <a href="https://tiktok.com" target="_blank" class="social-link tiktok" title="TikTok">
+
+                                <ion-icon name="logo-tiktok"></ion-icon>
+
+                            </a>
+
+                            <a href="https://instagram.com" target="_blank" class="social-link instagram" title="Instagram">
+
+                                <ion-icon name="logo-instagram"></ion-icon>
+
+                            </a>
+
+                        </div>
+
+                        <div class="contact-info">
+
+                            <p class="contact-item">
+
+                                <ion-icon name="location-outline"></ion-icon>
+
+                                NEUST Main Campus, Cabanatuan City
+
+                            </p>
+
+                            <p class="contact-item">
+
+                                <ion-icon name="call-outline"></ion-icon>
+
+                                (044) 123-4567
+
+                            </p>
+
+                            <p class="contact-item">
+
+                                <ion-icon name="mail-outline"></ion-icon>
+
+                                osas@neust.edu.ph
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="footer-bottom">
+
+                    <div class="footer-bottom-content">
+
+                        <p class="copyright">&copy; 2026 OSAS Scholarship Portal. All rights reserved.</p>
+
+                        <div class="footer-bottom-links">
+
+                            <a href="#" class="footer-bottom-link">Privacy Policy</a>
+
+                            <a href="#" class="footer-bottom-link">Terms of Service</a>
+
+                            <a href="#" class="footer-bottom-link">Contact Us</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+
+    <!-- Back to Top Button -->
+
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+
+        <ion-icon name="arrow-up-outline"></ion-icon>
+
+    </button>
+
+
+
+    <!-- Login Page Section (Initially Hidden) -->
+
+    <div class="login-container" id="loginPage" style="display: none;">
+
+        <div class="login-form-card">
+
+            <button class="back-to-landing" onclick="showLandingPage()">
+
+                <ion-icon name="arrow-back-outline"></ion-icon>
+
+                Back to Home
+
+            </button>
+
+            <div class="login-logo">
+
+                <div class="logo-circle">
+
+                    <div class="logo-inner"></div>
+
+                </div>
+
+            </div>
+
+            <h1 class="login-title">OSAS Portal</h1>
+
+            <p class="login-subtitle">Login to your account</p>
+
+
+
+            <!-- Login Form -->
+
+            <div class="auth-form active" id="login-form">
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="person-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="text" id="loginEmail" placeholder="Enter your student ID or email" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="lock-closed-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                    </div>
+
+                    <button type="submit" class="btn-signin">
+
+                        LOG IN
+
+                        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                    </button>
+
+                </form>
+
+                <div id="loginMessage" class="message"></div>
+
+                <p class="register-link" style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); text-align: center;">
+
+                    Don't have an account? <a href="#" id="registerLink" style="color: #3b82f6; font-weight: 600; text-decoration: none;">Register here</a>
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Admin Form -->
+
+            <div class="auth-form" id="admin-form">
+
+                <form id="adminForm">
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="text" id="adminEmail" placeholder="Enter admin username" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="lock-closed-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+
+                    </div>
+
+                    <button type="submit" class="btn-signin">
+
+                        LOG IN
+
+                        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                    </button>
+
+                </form>
+
+                <div id="adminMessage" class="message"></div>
+
+            </div>
+
+
+
+            <!-- Register Form (Hidden by default, shown when needed) -->
+
+            <div class="auth-form" id="register-form">
+
+                <form id="registerForm">
+
+                    <div class="register-form-grid">
+
+                        <!-- Left Column -->
+
+                        <div class="register-form-column">
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="id-card-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="text" id="regStudentId" placeholder="Student ID" required>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="person-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="text" id="regFirstName" placeholder="First Name" required>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="person-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="text" id="regLastName" placeholder="Last Name" required>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="mail-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="email" id="regEmail" placeholder="Email Address" required>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="call-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="tel" id="regPhone" placeholder="Phone Number" required>
+
+                            </div>
+
+                        </div>
+
+                        
+
+                        <!-- Right Column -->
+
+                        <div class="register-form-column">
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="location-outline"></ion-icon>
+
+                                </div>
+
+                                <select id="regCampus" required>
+
+                                    <option value="">Select Campus</option>
+
+                                    <option value="gt">GT Campus</option>
+
+                                    <option value="gabaldon">Gabaldon Campus</option>
+
+                                    <option value="sumacab">Sumacab Campus</option>
+
+                                    <option value="atate">Atate Campus</option>
+
+                                </select>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="book-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="text" id="regCourse" placeholder="Course" required>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="school-outline"></ion-icon>
+
+                                </div>
+
+                                <select id="regYearLevel" required>
+
+                                    <option value="">Select Year Level</option>
+
+                                    <option value="1st Year">1st Year</option>
+
+                                    <option value="2nd Year">2nd Year</option>
+
+                                    <option value="3rd Year">3rd Year</option>
+
+                                    <option value="4th Year">4th Year</option>
+
+                                    <option value="5th Year">5th Year</option>
+
+                                </select>
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="password" id="regPassword" placeholder="Password" required minlength="6">
+
+                            </div>
+
+                            
+
+                            <div class="input-group">
+
+                                <div class="input-icon">
+
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+
+                                </div>
+
+                                <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required minlength="6">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Centered Terms and Register Button -->
+
+                    <div class="register-form-footer">
+
+                        <div class="checkbox-group">
+
+                            <input type="checkbox" id="agreeTerms" required>
+
+                            <label for="agreeTerms">I agree to the terms and conditions</label>
+
+                        </div>
+
+                        
+
+                        <button type="submit" class="btn-signin">
+
+                            REGISTER
+
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="registerMessage" class="message"></div>
+
+                <p class="register-link" style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); text-align: center;">
+
+                    Already have an account? <a href="#" id="backToLogin" style="color: #3b82f6; font-weight: 600; text-decoration: none;">Login here</a>
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Admin Login Form -->
+
+            <div class="auth-form" id="admin-form">
+
+                <form id="adminForm">
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="person-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="text" id="adminEmail" placeholder="Enter your username" required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <div class="input-icon">
+
+                            <ion-icon name="lock-closed-outline"></ion-icon>
+
+                        </div>
+
+                        <input type="password" id="adminPassword" placeholder="Enter your password" required>
+
+                    </div>
+
+                    <button type="submit" class="btn-signin">
+
+                        SIGN IN
+
+                        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                    </button>
+
+                </form>
+
+                <div id="adminMessage" class="message"></div>
+
+                <p class="info-text">Default admin: admin@portal.com / admin123</p>
+
+            </div>
+
+
+
+            <p class="login-footer">© 2026 Scholarship Portal. All rights reserved.</p>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        // Landing Page Navigation Functions
+
+        function showLoginPage() {
+
+            document.getElementById('landingPage').style.display = 'none';
+
+            document.getElementById('loginPage').style.display = 'flex';
+
+            document.body.className = 'login-page';
+
+        }
+
+
+
+        function showLandingPage() {
+
+            document.getElementById('landingPage').style.display = 'block';
+
+            document.getElementById('loginPage').style.display = 'none';
+
+            document.body.className = 'landing-page';
+
+            
+
+            // Show landing page navigation overlay again (only on desktop)
+
+            const navOverlay = document.querySelector('.landing-nav-overlay');
+
+            if (navOverlay && window.innerWidth > 768) {
+
+                navOverlay.style.display = 'flex';
+
+            }
+
+        }
+
+
+
+        function scrollToFeatures() {
+
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+
+        }
+
+
+
+        // Login Dropdown Function
+
+        function toggleLoginDropdown() {
+
+            const dropdown = document.getElementById('loginDropdownMenu');
+
+            const dropdownParent = dropdown.closest('.nav-dropdown');
+
+            
+
+            // Close other dropdowns if any
+
+            document.querySelectorAll('.nav-dropdown').forEach(dd => {
+
+                if (dd !== dropdownParent) {
+
+                    dd.classList.remove('active');
+
+                    dd.querySelector('.login-dropdown-menu').classList.remove('active');
+
+                }
+
+            });
+
+            
+
+            dropdownParent.classList.toggle('active');
+
+            dropdown.classList.toggle('active');
+
+            event.preventDefault();
+
+        }
+
+
+
+        // Back to Top Button Functionality
+
+        window.addEventListener('scroll', function() {
+
+            const backToTopButton = document.getElementById('backToTop');
+
+            if (window.pageYOffset > 300) {
+
+                backToTopButton.classList.add('show');
+
+            } else {
+
+                backToTopButton.classList.remove('show');
+
+            }
+
+        });
+
+
+
+        function scrollToTop() {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: 'smooth'
+
+            });
+
+        }
+
+
+
+        // Direct Register Function
+
+        function showRegisterDirectly() {
+
+            // Hide landing page navigation overlay
+
+            const navOverlay = document.querySelector('.landing-nav-overlay');
+
+            if (navOverlay) {
+
+                navOverlay.style.display = 'none';
+
+            }
+
+            
+
+            // Show login page and switch to register tab
+
+            showLoginPage();
+
+            
+
+            // Switch to register tab after a short delay
+
+            setTimeout(() => {
+
+                const registerTab = document.querySelector('[data-tab="register"]');
+
+                if (registerTab) {
+
+                    registerTab.click();
+
+                }
+
+            }, 100);
+
+        }
+
+
+
+        // Mobile Menu Functions
+
+        function toggleMobileMenu() {
+
+            const sidebar = document.getElementById('mobileMenuSidebar');
+
+            const overlay = document.getElementById('mobileMenuOverlay');
+
+            const toggle = document.getElementById('mobileMenuToggle');
+
+            
+
+            sidebar.classList.toggle('active');
+
+            overlay.classList.toggle('active');
+
+            toggle.classList.toggle('active');
+
+        }
+
+
+
+        function mobileMenuAction(action) {
+
+            toggleMobileMenu();
+
+            
+
+            switch(action) {
+
+                case 'home':
+
+                    // Stay on landing page (already there)
+
+                    break;
+
+                case 'services':
+
+                    setTimeout(() => {
+
+                        scrollToFeatures();
+
+                    }, 300);
+
+                    break;
+
+                case 'register':
+
+                    setTimeout(() => {
+
+                        showLoginPage();
+
+                        // Switch to register tab after a short delay
+
+                        setTimeout(() => {
+
+                            const registerTab = document.querySelector('[data-tab="register"]');
+
+                            if (registerTab) {
+
+                                registerTab.click();
+
+                            }
+
+                        }, 100);
+
+                    }, 300);
+
+                    break;
+
+                case 'studentLogin':
+
+                    setTimeout(() => {
+
+                        showLoginPage();
+
+                        // Switch to student tab after a short delay
+
+                        setTimeout(() => {
+
+                            const studentTab = document.querySelector('[data-tab="login"]');
+
+                            if (studentTab) {
+
+                                studentTab.click();
+
+                            }
+
+                        }, 100);
+
+                    }, 300);
+
+                    break;
+
+                case 'adminLogin':
+
+                    setTimeout(() => {
+
+                        showLoginPage();
+
+                        // Switch to admin tab after a short delay
+
+                        setTimeout(() => {
+
+                            const adminTab = document.querySelector('[data-tab="admin"]');
+
+                            if (adminTab) {
+
+                                adminTab.click();
+
+                            }
+
+                        }, 100);
+
+                    }, 300);
+
+                    break;
+
+                case 'getStarted':
+
+                    setTimeout(() => {
+
+                        showLoginPage();
+
+                    }, 300);
+
+                    break;
+
+            }
+
+        }
+
+
+
+        // Close dropdown when clicking outside
+
+        document.addEventListener('click', function(event) {
+
+            const dropdown = document.getElementById('loginDropdownMenu');
+
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+
+            
+
+            if (!dropdownToggle.contains(event.target) && !dropdown.contains(event.target)) {
+
+                dropdown.classList.remove('active');
+
+                dropdown.closest('.nav-dropdown').classList.remove('active');
+
+            }
+
+        });
+
+
+
+        // Carousel Functions
+
+        let currentSlide = 0;
+
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        const indicators = document.querySelectorAll('.indicator');
+
+
+
+        function showSlide(index) {
+
+            // Hide all slides
+
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+
+            
+
+            // Show current slide
+
+            slides[index].classList.add('active');
+
+            indicators[index].classList.add('active');
+
+        }
+
+
+
+        function changeSlide(direction) {
+
+            currentSlide += direction;
+
+            
+
+            if (currentSlide >= slides.length) {
+
+                currentSlide = 0;
+
+            } else if (currentSlide < 0) {
+
+                currentSlide = slides.length - 1;
+
+            }
+
+            
+
+            showSlide(currentSlide);
+
+        }
+
+
+
+        function goToSlide(index) {
+
+            currentSlide = index;
+
+            showSlide(currentSlide);
+
+        }
+
+
+
+        // Auto-play carousel
+
+        function autoPlayCarousel() {
+
+            changeSlide(1);
+
+        }
+
+
+
+        // Initialize landing page on load
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            showLandingPage();
+
+            
+
+            // Start auto-play
+
+            setInterval(autoPlayCarousel, 5000);
+
+        });
+
+    </script>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
+

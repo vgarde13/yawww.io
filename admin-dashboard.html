@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+
+
+
+<html lang="en">
+
+
+
+<head>
+
+
+
+    <meta charset="UTF-8">
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+    <title>Admin Dashboard - Scholarship Portal</title>
+
+
+
+    <link rel="stylesheet" href="styles.css">
+
+
+
+    <link rel="stylesheet" href="admin-export-styles.css">
+
+
+
+    <link rel="stylesheet" href="mobile-sidebar-fix.css">
+
+
+
+    <!-- ====== ionicons ======= -->
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+
+
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+
+</head>
+
+
+
+<body class="dashboard-layout">
+
+
+
+    <div class="sidebar" id="sidebar">
+
+
+
+        <div class="sidebar-header">
+
+
+
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+
+
+
+                <div class="logo"><ion-icon name="school-outline"></ion-icon></div>
+
+
+
+                <h2 class="sidebar-title">ScholarshipPortal</h2>
+
+
+
+            </div>
+
+
+
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar"><ion-icon name="close-outline"></ion-icon></button>
+
+
+
+        </div>
+
+
+
+        
+
+
+
+        <div class="user-profile">
+
+
+
+            <div class="user-icon"><ion-icon name="person-outline"></ion-icon></div>
+
+
+
+            <div class="user-info">
+
+
+
+                <div class="user-name" id="adminUserName">Administrator</div>
+
+
+
+                <div class="user-role">Admin</div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <nav class="sidebar-nav">
+
+
+
+            <a href="#" class="sidebar-item active" data-section="dashboard">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="grid-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Dashboard</span>
+
+
+
+            </a>
+
+
+
+            <div class="sidebar-dropdown" id="servicesDropdownContainer">
+
+
+
+                <a href="#" class="sidebar-item dropdown-toggle" >
+
+
+
+                    <span class="sidebar-icon"><ion-icon name="business-outline"></ion-icon></span>
+
+
+
+                    <span class="sidebar-text">Services</span>
+
+
+
+                    <span class="dropdown-arrow"><ion-icon name="chevron-down-outline"></ion-icon></span>
+
+
+
+                </a>
+
+
+
+                <div class="dropdown-menu" id="servicesDropdown">
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-section="scholarships">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="library-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Scholarships</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="medical">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="medical-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Medical Services</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="guidance">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="heart-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Guidance & Counseling</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="research">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="search-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Research & Extensions</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="organizations">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="people-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Student Organizations</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="career">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="briefcase-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Career & Alumni</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="international">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="globe-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">International Linkages</span>
+
+
+
+                    </a>
+
+
+
+                    <a href="#" class="sidebar-item sub-item" data-subsection="housing">
+
+
+
+                        <span class="sidebar-icon"><ion-icon name="home-outline"></ion-icon></span>
+
+
+
+                        <span class="sidebar-text">Housing & Services</span>
+
+
+
+                    </a>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </nav>
+
+
+
+
+
+
+
+        <div class="sidebar-footer">
+
+
+
+            <a href="#" class="sidebar-item" id="logoutBtn">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="log-out-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Logout</span>
+
+
+
+            </a>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <div class="main-content">
+
+
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+
+
+
+            <ion-icon name="menu-outline"></ion-icon>
+
+
+
+        </button>
+
+
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+
+        
+
+
+
+        <!-- Dashboard Section -->
+
+
+
+        <section id="dashboard-section" class="content-section active">
+
+
+
+            <div class="dashboard-header">
+
+
+
+                <h1>Dashboard</h1>
+
+
+
+            </div>
+
+
+
+            
+
+
+
+            <!-- Dashboard content moved to Pending Applications tab -->
+
+
+
+            
+
+
+
+        </section>
+
+
+
+
+
+
+
+        <!-- Scholarships Management Section -->
+
+
+
+        <section id="scholarships-section" class="content-section">
+
+
+
+            <div >
+
+
+
+                <div>
+
+
+
+                    <h3>Scholarships</h3>
+
+
+
+                   
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Sub Navigation Tabs -->
+
+
+
+            <div class="sub-nav-tabs">
+
+
+
+                <button class="sub-nav-btn active" data-subsection="manage">
+
+
+
+                    <ion-icon name="library-outline"></ion-icon>
+
+
+
+                    <span>Manage Scholarships</span>
+
+
+
+                </button>
+
+
+
+                <button class="sub-nav-btn" data-subsection="pending-applications">
+
+
+
+                    <ion-icon name="time-outline"></ion-icon>
+
+
+
+                    <span>Pending Application</span>
+
+
+
+                </button>
+
+
+
+                <button class="sub-nav-btn" data-subsection="applications">
+
+
+
+                    <ion-icon name="clipboard-outline"></ion-icon>
+
+
+
+                    <span>All Applications</span>
+
+
+
+                </button>
+
+
+
+                <button class="sub-nav-btn" data-subsection="approved">
+
+
+
+                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+
+
+                    <span>Approved</span>
+
+
+
+                </button>
+
+
+
+                <button class="sub-nav-btn" data-subsection="rejected">
+
+
+
+                    <ion-icon name="close-circle-outline"></ion-icon>
+
+
+
+                    <span>Rejected</span>
+
+
+
+                </button>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Manage Scholarships Subsection -->
+
+
+
+            <div class="subsection-content active" id="manage-subsection">
+
+
+
+                <div class="subsection-header">
+
+
+
+                    <div>
+
+
+
+                        <h2>Manage Scholarships</h2>
+
+
+
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Create, edit, and manage scholarship programs</p>
+
+
+
+                    </div>
+
+
+
+                    <button class="btn btn-primary" id="addScholarshipBtn" onclick="document.getElementById('scholarshipFormModal').classList.add('active')">+ Add New</button>
+
+
+
+                </div>
+
+
+
+                <div id="adminScholarshipsList" class="scholarships-grid">
+
+
+
+                    <!-- Scholarships will be loaded here -->
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- Pending Applications Subsection -->
+
+
+
+            <div class="subsection-content" id="pending-applications-subsection">
+
+
+
+                <div class="subsection-header">
+
+
+
+                    <div>
+
+
+
+                        <h2>Pending Application</h2>
+
+
+
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Review and manage pending student applications</p>
+
+
+
+                    </div>
+
+
+
+                    <div class="header-actions">
+
+
+
+                        <button class="export-btn" data-export-type="pending" onclick="exportApplications('pending')">
+
+
+
+                            <ion-icon name="download-outline"></ion-icon>
+
+
+
+                            <span>Export</span>
+
+
+
+                        </button>
+
+
+
+                    </div>
+
+
+
+                    <div class="search-filter">
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="business-outline"></ion-icon>
+
+
+
+                                <span>Campus</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="pendingAppCampusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Campuses</option>
+
+
+
+                                <option value="gt">GT Campus</option>
+
+
+
+                                <option value="gabaldon">Gabaldon Campus</option>
+
+
+
+                                <option value="sumacab">Sumacab Campus</option>
+
+
+
+                                <option value="atate">Atate Campus</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="person-outline"></ion-icon>
+
+
+
+                                <span>PWD Status</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="pendingAppPwdStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="pwd">PWD Members</option>
+
+
+
+                                <option value="not-pwd">Not PWD Members</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="library-outline"></ion-icon>
+
+
+
+                                <span>Scholarship</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="pendingAppScholarshipStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="has-scholarship">Has Scholarship</option>
+
+
+
+                                <option value="no-scholarship-ever">No Scholarship Ever</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="date-range-filter">
+
+
+
+                            <div class="date-range-label">
+
+
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+
+
+                                <span>Date Range</span>
+
+
+
+                            </div>
+
+
+
+                            <div class="date-range-inputs">
+
+
+
+                                <input type="date" id="pendingAppDateFrom" class="date-input" placeholder="From">
+
+
+
+                                <span class="date-separator">to</span>
+
+
+
+                                <input type="date" id="pendingAppDateTo" class="date-input" placeholder="To">
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="search-outline"></ion-icon>
+
+
+
+                                <span>Search</span>
+
+
+
+                            </div>
+
+
+
+                            <input type="text" id="pendingAppSearchInput" class="search-input-small" placeholder="Search applications...">
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="table-container">
+
+
+
+                    <table class="data-table">
+
+
+
+                        <thead>
+
+
+
+                            <tr>
+
+
+
+                                <th>Student Name</th>
+
+
+
+                                <th>Scholarship</th>
+
+
+
+                                <th>Application Date</th>
+
+
+
+                                <th>Status</th>
+
+
+
+                                <th>Campus</th>
+
+
+
+                                <th>Actions</th>
+
+
+
+                            </tr>
+
+
+
+                        </thead>
+
+
+
+                        <tbody id="pendingApplicationsTableBody">
+
+
+
+                            <!-- Pending applications will be loaded here -->
+
+
+
+                        </tbody>
+
+
+
+                    </table>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Applications Subsection -->
+
+
+
+            <div class="subsection-content" id="applications-subsection">
+
+
+
+                <div class="subsection-header">
+
+
+
+                    <div>
+
+
+
+                        <h2>All Applications</h2>
+
+
+
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">Review and manage all student applications</p>
+
+
+
+                    </div>
+
+
+
+                    <div class="header-actions">
+
+
+
+                        <button class="export-btn" data-export-type="all" onclick="exportApplications('all')">
+
+
+
+                            <ion-icon name="download-outline"></ion-icon>
+
+
+
+                            <span>Export</span>
+
+
+
+                        </button>
+
+
+
+                    </div>
+
+
+
+                    <div class="search-filter">
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="business-outline"></ion-icon>
+
+
+
+                                <span>Campus</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="appCampusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Campuses</option>
+
+
+
+                                <option value="gt">GT Campus</option>
+
+
+
+                                <option value="gabaldon">Gabaldon Campus</option>
+
+
+
+                                <option value="sumacab">Sumacab Campus</option>
+
+
+
+                                <option value="atate">Atate Campus</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="person-outline"></ion-icon>
+
+
+
+                                <span>PWD Status</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="appPwdStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="pwd">PWD Members</option>
+
+
+
+                                <option value="not-pwd">Not PWD Members</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="library-outline"></ion-icon>
+
+
+
+                                <span>Scholarship</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="appScholarshipStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="has-scholarship">Has Scholarship</option>
+
+
+
+                                <option value="no-scholarship-ever">No Scholarship Ever</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="date-range-filter">
+
+
+
+                            <div class="date-range-label">
+
+
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+
+
+                                <span>Date Range</span>
+
+
+
+                            </div>
+
+
+
+                            <div class="date-range-inputs">
+
+
+
+                                <input type="date" id="appDateFrom" class="date-input" placeholder="From">
+
+
+
+                                <span class="date-separator">to</span>
+
+
+
+                                <input type="date" id="appDateTo" class="date-input" placeholder="To">
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="search-outline"></ion-icon>
+
+
+
+                                <span>Search</span>
+
+
+
+                            </div>
+
+
+
+                            <input type="text" id="pendingAppSearchInput" class="search-input-small" placeholder="Search applications...">
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="table-container">
+
+
+
+                    <table class="data-table">
+
+
+
+                        <thead>
+
+
+
+                            <tr>
+
+
+
+                                <th>Student Name</th>
+
+
+
+                                <th>Scholarship</th>
+
+
+
+                                <th>Application Date</th>
+
+
+
+                                <th>Status</th>
+
+
+
+                                <th>Campus</th>
+
+
+
+                                <th>Actions</th>
+
+
+
+                            </tr>
+
+
+
+                        </thead>
+
+
+
+                        <tbody id="adminApplicationsTableBody">
+
+
+
+                            <!-- Applications will be loaded here -->
+
+
+
+                        </tbody>
+
+
+
+                    </table>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Approved Subsection -->
+
+
+
+            <div class="subsection-content" id="approved-subsection">
+
+
+
+                <div class="subsection-header">
+
+
+
+                    <div>
+
+
+
+                        <h2>Approved Applications</h2>
+
+
+
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">View all approved scholarship applications</p>
+
+
+
+                    </div>
+
+
+
+                    <div class="header-actions">
+
+
+
+                        <button class="export-btn" data-export-type="approved" onclick="exportApplications('approved')">
+
+
+
+                            <ion-icon name="download-outline"></ion-icon>
+
+
+
+                            <span>Export</span>
+
+
+
+                        </button>
+
+
+
+                    </div>
+
+
+
+                    <div class="search-filter">
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="business-outline"></ion-icon>
+
+
+
+                                <span>Campus</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="approvedCampusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Campuses</option>
+
+
+
+                                <option value="gt">GT Campus</option>
+
+
+
+                                <option value="gabaldon">Gabaldon Campus</option>
+
+
+
+                                <option value="sumacab">Sumacab Campus</option>
+
+
+
+                                <option value="atate">Atate Campus</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="person-outline"></ion-icon>
+
+
+
+                                <span>PWD Status</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="approvedPwdStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="pwd">PWD Members</option>
+
+
+
+                                <option value="not-pwd">Not PWD Members</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="library-outline"></ion-icon>
+
+
+
+                                <span>Scholarship</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="approvedScholarshipStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="has-scholarship">Has Scholarship</option>
+
+
+
+                                <option value="no-scholarship-ever">No Scholarship Ever</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="date-range-filter">
+
+
+
+                            <div class="date-range-label">
+
+
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+
+
+                                <span>Date Range</span>
+
+
+
+                            </div>
+
+
+
+                            <div class="date-range-inputs">
+
+
+
+                                <input type="date" id="approvedDateFrom" class="date-input" placeholder="From">
+
+
+
+                                <span class="date-separator">to</span>
+
+
+
+                                <input type="date" id="approvedDateTo" class="date-input" placeholder="To">
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                       <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="search-outline"></ion-icon>
+
+
+
+                                <span>Search</span>
+
+
+
+                            </div>
+
+
+
+                            <input type="text" id="pendingAppSearchInput" class="search-input-small" placeholder="Search applications...">
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="table-container">
+
+
+
+                    <table class="data-table">
+
+
+
+                        <thead>
+
+
+
+                            <tr>
+
+
+
+                                <th>Student Name</th>
+
+
+
+                                <th>Scholarship</th>
+
+
+
+                                <th>Application Date</th>
+
+
+
+                                <th>Amount</th>
+
+
+
+                                <th>Campus</th>
+
+
+
+                                <th>Actions</th>
+
+
+
+                            </tr>
+
+
+
+                        </thead>
+
+
+
+                        <tbody id="approvedApplicationsTableBody">
+
+
+
+                            <!-- Approved applications will be loaded here -->
+
+
+
+                        </tbody>
+
+
+
+                    </table>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Rejected Subsection -->
+
+
+
+            <div class="subsection-content" id="rejected-subsection">
+
+
+
+                <div class="subsection-header">
+                    <div>
+                        <h2>Rejected Applications</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-top: 0.25rem;">View all rejected scholarship applications</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="export-btn" data-export-type="rejected" onclick="exportApplications('rejected')">
+                            <ion-icon name="download-outline"></ion-icon>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                    <div class="search-filter">
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="business-outline"></ion-icon>
+
+
+
+                                <span>Campus</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="rejectedCampusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Campuses</option>
+
+
+
+                                <option value="gt">GT Campus</option>
+
+
+
+                                <option value="gabaldon">Gabaldon Campus</option>
+
+
+
+                                <option value="sumacab">Sumacab Campus</option>
+
+
+
+                                <option value="atate">Atate Campus</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="person-outline"></ion-icon>
+
+
+
+                                <span>PWD Status</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="rejectedPwdStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="pwd">PWD Members</option>
+
+
+
+                                <option value="not-pwd">Not PWD Members</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="library-outline"></ion-icon>
+
+
+
+                                <span>Scholarship</span>
+
+
+
+                            </div>
+
+
+
+                            <select id="rejectedScholarshipStatusFilter" class="filter-select">
+
+
+
+                                <option value="all">All Students</option>
+
+
+
+                                <option value="has-scholarship">Has Scholarship</option>
+
+
+
+                                <option value="no-scholarship-ever">No Scholarship Ever</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="date-range-filter">
+
+
+
+                            <div class="date-range-label">
+
+
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+
+
+                                <span>Date Range</span>
+
+
+
+                            </div>
+
+
+
+                            <div class="date-range-inputs">
+
+
+
+                                <input type="date" id="rejectedDateFrom" class="date-input" placeholder="From">
+
+
+
+                                <span class="date-separator">to</span>
+
+
+
+                                <input type="date" id="rejectedDateTo" class="date-input" placeholder="To">
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div class="filter-card">
+
+
+
+                            <div class="filter-label">
+
+
+
+                                <ion-icon name="search-outline"></ion-icon>
+
+
+
+                                <span>Search</span>
+
+
+
+                            </div>
+
+
+
+                            <input type="text" id="pendingAppSearchInput" class="search-input-small" placeholder="Search applications...">
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="table-container">
+
+
+
+                    <table class="data-table">
+
+
+
+                        <thead>
+
+
+
+                            <tr>
+
+
+
+                                <th>Student Name</th>
+
+
+
+                                <th>Scholarship</th>
+
+
+
+                                <th>Application Date</th>
+
+
+
+                                <th>Reason</th>
+
+
+
+                                <th>Campus</th>
+
+
+
+                                <th>Actions</th>
+
+
+
+                            </tr>
+
+
+
+                        </thead>
+
+
+
+                        <tbody id="rejectedApplicationsTableBody">
+
+
+
+                            <!-- Rejected applications will be loaded here -->
+
+
+
+                        </tbody>
+
+
+
+                    </table>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+
+
+
+
+        <!-- Services Management Section -->
+
+
+
+        <section id="services-section" class="content-section">
+
+
+
+            <div class="content-header">
+
+
+
+                <div>
+
+
+
+                    <h1>Services</h1>
+
+
+
+                    <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.375rem;">Manage student services and support programs</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- Add/Edit Scholarship Modal -->
+
+
+
+    <div id="scholarshipFormModal" class="modal">
+
+
+
+        <div class="modal-content">
+
+
+
+            <button class="close" aria-label="Close" onclick="document.getElementById('scholarshipFormModal').classList.remove('active')"><ion-icon name="close-outline"></ion-icon></button>
+
+
+
+            <h2 id="scholarshipFormTitle">Add New Scholarship</h2>
+
+
+
+            <form id="scholarshipForm">
+
+
+
+                <input type="hidden" id="scholarshipFormId">
+
+
+
+                <div class="form-group">
+
+
+
+                    <label for="scholarshipTitle">Scholarship Title *</label>
+
+
+
+                    <input type="text" id="scholarshipTitle" required>
+
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+
+
+                    <label for="scholarshipDescription">Description *</label>
+
+
+
+                    <textarea id="scholarshipDescription" rows="4" required></textarea>
+
+
+
+                </div>
+
+
+
+                <div class="form-row">
+
+
+
+                    <div class="form-group">
+
+
+
+                        <label for="scholarshipAmount">Award Amount</label>
+
+
+
+                        <input type="number" id="scholarshipAmount" min="0">
+
+
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+
+
+                        <label for="scholarshipDeadline">Application Deadline *</label>
+
+
+
+                        <input type="date" id="scholarshipDeadline" required>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+
+
+                    <label for="scholarshipEligibility">Eligibility Criteria *</label>
+
+
+
+                    <textarea id="scholarshipEligibility" rows="3" required placeholder="e.g., Minimum GPA: 3.0, Open to all programs"></textarea>
+
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+
+
+                    <label for="scholarshipRequirements">Required Documents</label>
+
+
+
+                    <textarea id="scholarshipRequirements" rows="3" placeholder="e.g., Transcript, Recommendation Letter, Essay"></textarea>
+
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+
+
+                    <label for="scholarshipStatus">Status</label>
+
+
+
+                    <select id="scholarshipStatus">
+
+
+
+                        <option value="active">Active</option>
+
+
+
+                        <option value="inactive">Inactive</option>
+
+
+
+                    </select>
+
+
+
+                </div>
+
+
+
+                <div class="form-actions">
+
+
+
+                    <button type="submit" class="btn btn-primary">Save Scholarship</button>
+
+
+
+                    <button type="button" class="btn btn-secondary" id="cancelScholarshipBtn" onclick="document.getElementById('scholarshipFormModal').classList.remove('active')">Cancel</button>
+
+
+
+                </div>
+
+
+
+            </form>
+
+
+
+            <div id="scholarshipFormMessage" class="message"></div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- Application Review Modal -->
+
+
+
+    <div id="applicationReviewModal" class="modal">
+
+
+
+        <div class="modal-content large">
+
+
+
+            <button class="close" aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
+
+
+
+            <div id="applicationReviewContent">
+
+
+
+                <!-- Application review content will be loaded here -->
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <script src="app.js"></script>
+
+
+
+</body>
+
+
+
+</html>
+
+
+
